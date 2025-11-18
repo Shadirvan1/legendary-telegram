@@ -1,0 +1,18 @@
+ {% extends "sidebar.html" %}
+
+{% block title %}
+department
+{% endblock %}
+
+{% block content %}
+<h1 class="text-center">department page</h1>
+<hr>
+{% for d in department %}
+    <div class="text-center p-3 border my-5 ">
+    <h1>{{d.dep_name}}</h1>
+    <p>{{d.dep_description}}</p>
+    </div>
+    
+   
+{% endfor %}
+{% endblock %}

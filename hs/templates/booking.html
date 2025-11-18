@@ -1,0 +1,17 @@
+ {% extends "sidebar.html" %}
+
+{% block title %}
+booking
+{% endblock %}
+
+{% block content %}
+<h1 class="text-center">booking page</h1>
+<div>
+<form method="POST" class="text-center">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Submit</button>
+</form>
+
+</div>
+{% endblock %}
