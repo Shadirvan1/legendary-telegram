@@ -1,0 +1,16 @@
+{% extends "sidebar.html" %}
+
+{% block title%}
+{{doctor.name}}
+{% endblock%}
+{% block content%}
+<div style='margin-bottom:100px'>
+<img style='width:20vw'  src={{doctor.doc_image.url}} />
+<h1>doctor name : {{doctor.doc_name}}</h1>
+<h1>doctor Specialization : {{doctor.doc_spec}}</h1>
+<h1>doctor department : {{doctor.dep_name}}</h1>
+
+<a href='{% url 'booking' %}?name={{doctor.doc_name}}' class="btn btn-primary w-25">booking </a>
+
+</div>
+{% endblock%}

@@ -1,0 +1,13 @@
+{% extends "sidebar.html" %}
+
+{% block title%}
+login
+{% endblock %}
+{% block content%}
+<form method='POST'><br>
+    {% csrf_token %}
+<input type='text' name='name' placeholder="enter your username"/><br><br>
+<input type='text' name='password' placeholder="enter your password" /><br><br>
+<button type='submit'>submit</button>
+</form>
+{% endblock %}

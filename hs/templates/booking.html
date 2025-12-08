@@ -10,6 +10,7 @@ booking
 <form method="POST" class="text-center">
     {% csrf_token %}
     {{ form.as_p }}
+    
     <button type="submit">Submit</button>
 </form>
 

@@ -5,5 +5,10 @@ contact
 {% endblock %}
 
 {% block content %}
-<h1>contact page</h1>
+<form method='POST'>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type='submit'>submit</button>
+</form>
+
 {% endblock %}

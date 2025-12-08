@@ -8,6 +8,7 @@ class departments(models.Model):
     
     def __str__(self):
         return self.dep_name
+
 class doctors(models.Model):
     doc_name = models.CharField(max_length=200)
     doc_spec = models.CharField(max_length=200)
@@ -24,4 +25,12 @@ class book(models.Model):
     p_doc =models.ForeignKey(doctors,on_delete=models.CASCADE)
     date = models.DateField()
     bookedon = models.DateField(auto_now=True)
+
+
+class contact_user(models.Model):
+    name = models.CharField(max_length=20)
+    message = models.CharField(max_length=200)
     
+class reister_model(models.Model):
+    username = models.CharField(max_length=24)
+    password = models.CharField(max_length=24)

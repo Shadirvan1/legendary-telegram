@@ -1,17 +1,17 @@
 {% extends "sidebar.html" %}
-
 {% block title %}
-doctors
+{{doctor.doc_name}}
 {% endblock %}
-
 {% block content %}
-<h1 class="text-center">Doctors Page</h1>
+{% comment %} <h1 class="text-center">Doctors Page</h1>
 <hr>
-
+{{doctor.doc_name}}
+{{doctor.dep_name}}
+<img src={{doctor.doc_image.url}}> {% endcomment %}
 <div class="container mt-4">
     <div class="row">
-
         {% for d in doctor %}
+
         <div class="col-md-3 mb-4 d-flex justify-content-center">
             <div class="card doctor-card">
                 <img class="rounded" src="{{ d.doc_image.url }}" class="card-img-top doctor-img" alt="doctor image">
@@ -19,27 +19,14 @@ doctors
                     <h5 class="card-title">Name: {{ d.doc_name }}</h5>
                     <p class="card-text">Specialization: {{ d.doc_spec }}</p>
                     <p class="card-text">Department: {{ d.dep_name }}</p>
-                    <a href="#" class="btn btn-primary w-100">View Profile</a>
+                    <a href="{% url "doctors_id" d.id %}" class="btn btn-primary w-100">View Profile</a>
                 </div>
             </div>
         </div>
-        {% endfor %}
+      {% endfor %}
 
-    </div>
-</div>
+ </div>
+</div> 
 
-<style>
-
-    .doctor-card {
-        width: 20rem;
-        height: 24rem;
-        overflow: hidden;
-        border-radius: 10px;
-    }
-    .doctor-img {
-        height: 180px;
-        object-fit: cover;
-    }
-</style>
 
 {% endblock %}
